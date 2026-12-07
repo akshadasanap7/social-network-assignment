@@ -22,10 +22,10 @@ let posts = [
 let selectedAttachment = null, activeChat = null;
 
 let conversations = [
-  {id:1, name:"Priya Sharma",  img:"https://i.pravatar.cc/100?img=5",  isGroup:false, unread:1, messages:[{text:"Hey Rahul! How have you been?",mine:false,sender:"Priya Sharma"},{text:"Doing great! Working on a new project.",mine:true,sender:"Rahul"},{text:"That sounds exciting!",mine:false,sender:"Priya Sharma"}]},
-  {id:2, name:"Arjun Mehta",   img:"https://i.pravatar.cc/100?img=12", isGroup:false, unread:1, messages:[{text:"Did you see the new design trends?",mine:false,sender:"Arjun Mehta"},{text:"Yes! Loved the minimal layouts.",mine:true,sender:"Rahul"}]},
+  {id:1, name:"Priya Sharma",  img:"https://i.pravatar.cc/100?img=5",  isGroup:false, unread:1, messages:[{text:"Hey Akshada! How have you been?",mine:false,sender:"Priya Sharma"},{text:"Doing great! Working on a new project.",mine:true,sender:"Akshada"},{text:"That sounds exciting!",mine:false,sender:"Priya Sharma"}]},
+  {id:2, name:"Arjun Mehta",   img:"https://i.pravatar.cc/100?img=12", isGroup:false, unread:1, messages:[{text:"Did you see the new design trends?",mine:false,sender:"Arjun Mehta"},{text:"Yes! Loved the minimal layouts.",mine:true,sender:"Akshada"}]},
   {id:3, name:"Ananya Patel",  img:"https://i.pravatar.cc/100?img=44", isGroup:false, unread:0, messages:[{text:"Chai this weekend?",mine:false,sender:"Ananya Patel"}]},
-  {id:4, name:"Design Dost 🎨",img:"https://i.pravatar.cc/100?img=20", isGroup:true,  unread:0, members:["Priya Sharma","Arjun Mehta","Ananya Patel"], messages:[{text:"Welcome to Design Dost chat!",mine:false,sender:"Priya Sharma"},{text:"Excited to collaborate 🎉",mine:true,sender:"Rahul"}]}
+  {id:4, name:"Design Dost 🎨",img:"https://i.pravatar.cc/100?img=20", isGroup:true,  unread:0, members:["Priya Sharma","Arjun Mehta","Ananya Patel"], messages:[{text:"Welcome to Design Dost chat!",mine:false,sender:"Priya Sharma"},{text:"Excited to collaborate 🎉",mine:true,sender:"Akshada"}]}
 ];
 
 let notifications = [
@@ -212,7 +212,7 @@ $("#feedFilter").addEventListener("change", renderFeed);
 $("#publishBtn").addEventListener("click", () => {
   const text = $("#postText").value.trim();
   if (!text && !selectedAttachment) return alert("Write something or attach a photo/video first.");
-  const post = {id:Date.now(), name:$("#profileName").textContent, handle:"@rahulgupta", img:"https://i.pravatar.cc/100?img=47", time:"Just now", text, likes:0, comments:[], liked:false, shares:0};
+  const post = {id:Date.now(), name:$("#profileName").textContent, handle:"@akshada", img:"https://i.pravatar.cc/100?img=47", time:"Just now", text, likes:0, comments:[], liked:false, shares:0};
   if (selectedAttachment) {
     const url = URL.createObjectURL(selectedAttachment);
     if (selectedAttachment.type.startsWith("image/")) post.photo = url;
@@ -223,7 +223,7 @@ $("#publishBtn").addEventListener("click", () => {
   selectedAttachment = null;
   $("#attachmentPreview").textContent = "";
   renderFeed();
-  $("#postCount").textContent = posts.filter(p => p.handle === "@rahulgupta").length;
+  $("#postCount").textContent = posts.filter(p => p.handle === "@akshada").length;
   notifications.unshift({type:"like", icon:"✦", title:"Your post was published!", detail:text.slice(0,60)+(text.length>60?"…":""), time:"Just now", unread:true});
   updateBadges();
 });
@@ -240,7 +240,7 @@ attachFile($("#videoInput"));
 /* ── POST INTERACTIONS ── */
 document.addEventListener("click", e => {
   if (e.target.dataset.viewProfile) {
-    if (e.target.dataset.viewProfile === "@rahulgupta") navigate("profile");
+    if (e.target.dataset.viewProfile === "@akshada") navigate("profile");
     return;
   }
   const btn = e.target.closest("[data-action]");
@@ -276,7 +276,7 @@ document.addEventListener("submit", e => {
   const p = posts.find(x => x.id === Number(card.dataset.id));
   const v = e.target.querySelector("input").value.trim();
   if (v) {
-    p.comments.push(`${v} — Rahul`);
+    p.comments.push(`${v} — Akshada`);
     e.target.querySelector("input").value = "";
     renderFeed();
     notifications.unshift({type:"comment", icon:"💬", title:`You commented on ${p.name}'s post`, detail:v.slice(0,60), time:"Just now", unread:false});
@@ -390,7 +390,7 @@ document.addEventListener("click", e => {
 
 /* ── PROFILE ── */
 function renderProfile() {
-  renderPosts($("#profilePosts"), posts.filter(p => p.handle === "@rahulgupta"));
+  renderPosts($("#profilePosts"), posts.filter(p => p.handle === "@akshada"));
   $("#profileFriends").innerHTML = people.slice(0,6).map(p => `<img src="${p.img}" title="${p.name}" alt="${p.name}">`).join("");
 }
 
@@ -461,7 +461,7 @@ $("#messageForm").addEventListener("submit", e => {
   const input = $("#messageInput"), v = input.value.trim();
   if (!v || !activeChat) return;
   const convo = conversations.find(c => c.id === activeChat);
-  convo.messages.push({text:v, mine:true, sender:"Rahul"});
+  convo.messages.push({text:v, mine:true, sender:"Akshada"});
   input.value = "";
   openChat(activeChat);
   const replies = ["Bilkul! 😊","Got it!","Sounds good 👍","Tell me more!","Haha, nice!","Absolutely!","Main check karta hoon.","Thanks for sharing!"];
@@ -599,7 +599,7 @@ $("#sharePostBtn").onclick = () => {
   $("#createMedia").innerHTML = "";
   $("#createDrop").classList.remove("hidden");
   $("#createPreview").classList.add("hidden");
-  $("#postCount").textContent = posts.filter(p => p.handle === "@rahulgupta").length;
+  $("#postCount").textContent = posts.filter(p => p.handle === "@akshada").length;
   navigate("home");
 };
 
