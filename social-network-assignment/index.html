@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Connectly</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"/>
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- ═══ SIDEBAR ═══ -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <span class="brand-mark">✦</span>
+      Connectly
+    </div>
+    <p class="sidebar-label">MENU</p>
+    <nav class="side-nav">
+      <a class="nav-link active" data-page="home" href="#">
+        <span>⌂</span> Home
+      </a>
+      <a class="nav-link" data-page="search" href="#">
+        <span>⌕</span> Search
+      </a>
+      <a class="nav-link" data-page="explore" href="#">
+        <span>◎</span> Explore
+      </a>
+      <a class="nav-link" data-page="reels" href="#">
+        <span>▶</span> Reels
+      </a>
+      <a class="nav-link" data-page="messages" href="#">
+        <span>✉</span> Messages
+        <b class="nav-count" id="msgCount" style="display:none"></b>
+      </a>
+      <a class="nav-link" data-page="notifications" href="#">
+        <span>🔔</span> Notifications
+        <b class="nav-count" id="notifCount" style="display:none"></b>
+      </a>
+      <a class="nav-link" data-page="create" href="#">
+        <span>＋</span> Create
+      </a>
+      <a class="nav-link" data-page="friends" href="#">
+        <span>👥</span> Friends
+        <b class="nav-count" id="friendReqCount" style="display:none"></b>
+      </a>
+      <a class="nav-link" data-page="profile" href="#">
+        <span>👤</span> Profile
+      </a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="mini-profile">
+        <img src="https://i.pravatar.cc/100?img=47" id="sbAvatar" alt="Profile"/>
+        <div>
+          <strong id="sbName">rahulgupta</strong>
+          <small id="sbFullName">Rahul Gupta</small>
+        </div>
+        <span>›</span>
+      </div>
+      <button class="logout-btn" id="logoutBtn">⎋ Log out</button>
+      <button class="logout-btn" id="themeBtn">☀ <span id="themeLabel">Dark mode</span></button>
+    </div>
+  </aside>
+
+  <!-- ═══ MAIN AREA ═══ -->
+  <div class="main-area" id="mainArea">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <button class="hamburger" id="hamburger">☰</button>
+      <div class="mobile-brand"><span class="brand-mark">✦</span> Connectly</div>
+      <div class="search-wrap">
+        <span>⌕</span>
+        <input id="globalSearch" placeholder="Search people, tags…" autocomplete="off"/>
+        <kbd>⌘K</kbd>
+        <div class="search-dropdown" id="searchDropdown"></div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" data-page="notifications" title="Notifications">🔔<i id="notifDot" style="display:none"></i></button>
+        <button class="icon-btn" data-page="messages" title="Messages">✉</button>
+        <button class="top-avatar" data-page="profile"><img src="https://i.pravatar.cc/100?img=47" id="topAvatar" alt="Profile"/></button>
+      </div>
+    </div>
+
+    <!-- ── HOME ── -->
+    <section class="page active" id="homePage">
+      <div class="content-grid">
+        <div>
+          <!-- Stories -->
+          <div class="stories-bar" id="storiesBar"></div>
+
+          <!-- Composer -->
+          <div class="card composer" id="composer">
+            <div class="composer-top">
+              <img src="https://i.pravatar.cc/100?img=47" class="avatar" alt=""/>
+              <textarea id="postText" placeholder="What's on your mind, Rahul?"></textarea>
+            </div>
+            <div class="attachment-preview" id="attachmentPreview"></div>
+            <div class="composer-bottom">
+              <div class="attach-actions">
+                <label class="attach-btn">📷 Photo<input type="file" id="imageInput" accept="image/*" hidden/></label>
+                <label class="attach-btn">🎬 Video<input type="file" id="videoInput" accept="video/*" hidden/></label>
+              </div>
+              <button class="primary-btn small" id="publishBtn">Post</button>
+            </div>
+          </div>
+
+          <!-- Feed -->
+          <div class="feed-toolbar">
+            <h3>Your Feed</h3>
+            <select id="feedFilter">
+              <option value="default">Latest</option>
+              <option value="popular">Most Popular</option>
+              <option value="latest">Newest First</option>
+            </select>
+          </div>
+          <div id="feedList"></div>
+        </div>
+
+        <!-- Right Column -->
+        <aside class="right-column">
+          <!-- Trending -->
+          <div class="card side-card" id="trendingSection">
+            <div class="section-title">
+              <h3>Trending</h3>
+              <a href="#" data-page="explore">See all</a>
+            </div>
+            <div class="trend" data-tag="#CreativeMinds"><div><strong>#CreativeMinds</strong><small>2.4k posts</small></div><span class="trend-arrow">↑</span></div>
+            <div class="trend" data-tag="#WeekendVibes"><div><strong>#WeekendVibes</strong><small>1.8k posts</small></div><span class="trend-arrow">↑</span></div>
+            <div class="trend" data-tag="#TechForGood"><div><strong>#TechForGood</strong><small>1.1k posts</small></div><span class="trend-arrow">↑</span></div>
+            <div class="trend" data-tag="#DailyInspiration"><div><strong>#DailyInspiration</strong><small>980 posts</small></div><span class="trend-arrow">↑</span></div>
+            <div class="trend" data-tag="#BuildInPublic"><div><strong>#BuildInPublic</strong><small>740 posts</small></div><span class="trend-arrow">↑</span></div>
+          </div>
+          <!-- Suggestions -->
+          <div class="card side-card">
+            <div class="section-title">
+              <h3>Suggested</h3>
+              <a href="#" data-page="friends">See all</a>
+            </div>
+            <div id="suggestedPeople"></div>
+          </div>
+          <!-- Footer -->
+          <div class="side-footer">
+            <a href="#">About</a><a href="#">Help</a><a href="#">Privacy</a><a href="#">Terms</a>
+            <p>© 2026 Connectly</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ── SEARCH ── -->
+    <section class="page" id="searchPage">
+      <div class="page-heading"><h1>Search</h1></div>
+      <div class="search-page-inner">
+        <div class="search-bar-big">
+          <span>⌕</span>
+          <input id="searchPageInput" placeholder="Search people, tags, posts…" autocomplete="off"/>
+        </div>
+        <div id="searchPageResults"></div>
+      </div>
+    </section>
+
+    <!-- ── EXPLORE ── -->
+    <section class="page" id="explorePage">
+      <div class="page-heading"><h1>Explore</h1></div>
+      <div class="explore-grid" id="exploreGrid"></div>
+    </section>
+
+    <!-- ── REELS ── -->
+    <section class="page" id="reelsPage">
+      <div class="page-heading"><h1>Reels</h1></div>
+      <div class="reels-grid" id="reelsGrid"></div>
+    </section>
+
+    <!-- ── MESSAGES ── -->
+    <section class="page" id="messagesPage">
+      <div class="card messages-layout">
+        <div class="conversation-list">
+          <div class="conv-header">
+            <strong id="dmUsername">rahulgupta</strong>
+            <div style="display:flex;gap:8px">
+              <button class="icon-action" id="newChatBtn" title="New message">✏</button>
+              <button class="icon-action" id="newGroupBtn" title="New group">👥</button>
+            </div>
+          </div>
+          <div id="conversationItems"></div>
+        </div>
+        <div class="chat-panel">
+          <div class="chat-empty" id="chatEmpty">
+            <div class="empty-icon">✉</div>
+            <h3>Your messages</h3>
+            <p>Send a message to start a chat.</p>
+            <button class="primary-btn" id="sendMsgBtn">Send message</button>
+          </div>
+          <div id="chatActive" class="chat-active hidden">
+            <div class="chat-header" id="chatHeader"></div>
+            <div class="chat-messages" id="chatMessages"></div>
+            <form class="message-form" id="messageForm">
+              <input id="messageInput" placeholder="Message…" autocomplete="off"/>
+              <button type="submit" class="primary-btn small">Send</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── NOTIFICATIONS ── -->
+    <section class="page" id="notificationsPage">
+      <div class="page-heading"><h1>Notifications</h1></div>
+      <div class="notif-tabs">
+        <button class="notif-tab active" data-filter="all">All</button>
+        <button class="notif-tab" data-filter="like">Likes</button>
+        <button class="notif-tab" data-filter="comment">Comments</button>
+        <button class="notif-tab" data-filter="friend">Follow</button>
+        <button class="notif-tab" data-filter="message">Messages</button>
+      </div>
+      <div class="notification-list" id="notificationList"></div>
+      <button class="outline-btn" id="markReadBtn" style="margin-top:12px">Mark all as read</button>
+    </section>
+
+    <!-- ── CREATE ── -->
+    <section class="page" id="createPage">
+      <div class="page-heading"><h1>Create Post</h1></div>
+      <div class="card create-card">
+        <div class="create-drop" id="createDrop">
+          <div class="create-drop-icon">🖼</div>
+          <p>Drag photos and videos here</p>
+          <label class="primary-btn" style="cursor:pointer;display:inline-block">
+            Select from computer
+            <input type="file" id="createFileInput" accept="image/*,video/*" hidden/>
+          </label>
+        </div>
+        <div id="createPreview" class="create-preview hidden">
+          <div class="create-media" id="createMedia"></div>
+          <div class="create-form">
+            <div class="create-user-row">
+              <img src="https://i.pravatar.cc/100?img=47" class="avatar" alt=""/>
+              <strong id="createUsername">rahulgupta</strong>
+            </div>
+            <textarea id="createCaption" placeholder="Write a caption…" rows="4"></textarea>
+            <label style="display:grid;gap:6px;font-size:12px;color:var(--muted)">
+              Location
+              <input id="createLocation" placeholder="Add location" style="border:1px solid var(--line);border-radius:8px;padding:9px;outline:0"/>
+            </label>
+            <button class="primary-btn" id="sharePostBtn" style="width:100%">Share</button>
+            <button class="outline-btn" id="discardPostBtn" style="width:100%">Discard</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FRIENDS ── -->
+    <section class="page" id="friendsPage">
+      <div class="page-heading"><h1>People</h1></div>
+      <div class="friends-page">
+        <div class="friends-section">
+          <h3>Friend Requests <span class="req-badge" id="reqBadgeText">0</span></h3>
+          <div id="friendRequests" class="friends-grid"></div>
+        </div>
+        <div class="friends-section" style="margin-top:28px">
+          <div class="friends-section-head">
+            <h3>Suggested</h3>
+            <input id="friendSearch" class="compact-search" placeholder="Search people…"/>
+          </div>
+          <div id="friendsGrid" class="friends-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── PROFILE ── -->
+    <section class="page" id="profilePage">
+      <div class="profile-wrap">
+        <div class="profile-cover">
+          <div class="cover-shape"></div>
+        </div>
+        <div class="profile-info">
+          <img src="https://i.pravatar.cc/160?img=47" class="profile-large" id="profileAvatar" alt=""/>
+          <div class="profile-details">
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+              <h2 id="profileUsername">rahulgupta</h2>
+              <button class="outline-btn" id="editProfileBtn">Edit profile</button>
+            </div>
+            <div class="profile-stats">
+              <span><b id="postCount">3</b> posts</span>
+              <span><b>1.2k</b> followers</span>
+              <span><b>248</b> following</span>
+            </div>
+            <p style="margin:10px 0 4px"><strong id="profileName">Rahul Gupta</strong></p>
+            <p id="profileBio" style="margin:0;color:var(--muted);font-size:12px">Developer from Mumbai, chai lover &amp; lifelong learner. 🚀</p>
+            <a href="#" id="profileWebsite" style="font-size:12px;color:var(--purple)">connectly.example</a>
+          </div>
+        </div>
+        <div class="profile-columns">
+          <section>
+            <h3>Posts</h3>
+            <div id="profilePosts"></div>
+          </section>
+          <section>
+            <h3>Friends</h3>
+            <div class="friend-grid" id="profileFriends"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /main-area -->
+</div><!-- /app-shell -->
+
+<!-- ── DIALOGS ── -->
+<dialog id="editDialog">
+  <form id="profileForm">
+    <div class="dialog-head"><h2>Edit profile</h2><button type="button" id="editClose" style="border:0;background:none;cursor:pointer;font-size:20px">✕</button></div>
+    <div style="display:flex;align-items:center;gap:14px">
+      <img src="https://i.pravatar.cc/160?img=47" id="dlgAvatar" style="width:60px;height:60px;border-radius:50%;object-fit:cover" alt=""/>
+      <label class="outline-btn" style="cursor:pointer;font-size:12px">Change photo<input type="file" id="avatarInput" accept="image/*" hidden/></label>
+    </div>
+    <label>Name<input id="editName" value="Rahul Gupta"/></label>
+    <label>Username<input id="editHandle" value="rahulgupta"/></label>
+    <label>Bio<textarea id="editBio" rows="3">Developer from Mumbai, chai lover &amp; lifelong learner. 🚀</textarea></label>
+    <label>Website<input id="editWebsite" value="connectly.example"/></label>
+    <div class="dialog-actions">
+      <button type="button" class="outline-btn" id="editCancel">Cancel</button>
+      <button type="submit" class="primary-btn">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="logoutDialog">
+  <form method="dialog">
+    <div class="dialog-head"><h2>Log out?</h2></div>
+    <p style="color:var(--muted);font-size:14px;margin:0 0 20px">You'll be returned to the demo.</p>
+    <div class="dialog-actions">
+      <button class="outline-btn" value="cancel">Cancel</button>
+      <button class="primary-btn" value="default">Log out</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="groupDialog">
+  <form id="groupForm">
+    <div class="dialog-head"><h2>New group chat</h2><button type="button" id="groupClose" style="border:0;background:none;cursor:pointer;font-size:20px">✕</button></div>
+    <label>Group name<input id="groupName" placeholder="e.g. Design Team"/></label>
+    <p style="font-size:12px;color:var(--muted);margin:4px 0">Select members</p>
+    <div id="groupMemberList" class="group-member-list"></div>
+    <div class="dialog-actions">
+      <button type="button" class="outline-btn" id="groupCancel">Cancel</button>
+      <button type="button" class="primary-btn" id="createGroupBtn">Create</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="storyDialog">
+  <div style="text-align:center;padding:10px">
+    <div class="dialog-head" style="justify-content:flex-end"><button id="storyClose" style="border:0;background:none;cursor:pointer;font-size:20px">✕</button></div>
+    <img id="storyImg" src="" alt="" style="max-width:100%;border-radius:12px;max-height:70vh"/>
+    <p id="storyName" style="font-weight:700;margin-top:10px"></p>
+  </div>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
